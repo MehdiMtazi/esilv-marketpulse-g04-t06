@@ -22,5 +22,23 @@ provided sample and checked against the expected canonical reference.
 ## Market instruments
 
 ## Field mapping
+The source fields below are teaching wrapper keys from the sample,
+not Bloomberg LIVE field mnemonics.
 
+| MarketPulse field | Sample source | Normalization |
+|---|---|---|
+| date | observation_date | Keep as a YYYY-MM-DD string |
+| ticker | canonical_ticker of the containing series | Keep AAPL or SP500 |
+| open | open_value | Convert to float |
+| high | high_value | Convert to float |
+| low | low_value | Convert to float |
+| close | close_value | Convert to float |
+| volume | volume_value | Convert to int |
+
+The provider_identifier identifies the source instrument.
+It does not replace the canonical ticker in normalized rows.
+
+The benchmark volume values are zero in this teaching sample.
+Preserve these values without treating them as evidence of live
+Bloomberg trading volumes.
 ## TD10 handoff
