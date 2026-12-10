@@ -49,3 +49,10 @@ def calculate_average_close(prices: list[dict]) -> float:
     if not prices:
         return 0.0
     return sum(row["close"] for row in prices) / len(prices)
+
+
+def calculate_average_close(prices: list[dict]) -> float:
+    valid_prices = [row["close"] for row in prices if row.get("close") is not None]
+    if not valid_prices:
+        return 0.0
+    return sum(valid_prices) / len(valid_prices)

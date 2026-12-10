@@ -32,3 +32,7 @@ def test_align_series_no_common_dates():
 def test_calculate_average_close():
     prices = [{"close": 100.0}, {"close": 200.0}]
     assert calculate_average_close(prices) == 150.0
+
+
+def test_calculate_average_close_empty():
+    assert calculate_average_close([]) == 0.0
