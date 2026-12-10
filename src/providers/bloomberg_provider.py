@@ -1,5 +1,5 @@
-from pathlib import Path
 import json
+from pathlib import Path
 
 # Robust path resolution to the approved reference sample
 CANDIDATE_PATHS = [
@@ -35,9 +35,7 @@ def find_reference_series(payload, provider_identifier):
         if series.get("provider_identifier") == provider_identifier:
             return series
 
-    raise ValueError(
-        f"Approved Bloomberg series not found for identifier: {provider_identifier}"
-    )
+    raise ValueError(f"Approved Bloomberg series not found for identifier: {provider_identifier}")
 
 
 def normalize_reference_series(series):
@@ -46,15 +44,17 @@ def normalize_reference_series(series):
     rows = []
 
     for obs in series["observations"]:
-        rows.append({
-            "date": obs["observation_date"],
-            "ticker": canonical_ticker,
-            "open": float(obs["open_value"]),
-            "high": float(obs["high_value"]),
-            "low": float(obs["low_value"]),
-            "close": float(obs["close_value"]),
-            "volume": int(obs["volume_value"]),
-        })
+        rows.append(
+            {
+                "date": obs["observation_date"],
+                "ticker": canonical_ticker,
+                "open": float(obs["open_value"]),
+                "high": float(obs["high_value"]),
+                "low": float(obs["low_value"]),
+                "close": float(obs["close_value"]),
+                "volume": int(obs["volume_value"]),
+            }
+        )
 
     return rows
 

@@ -5,7 +5,6 @@ from dash import Dash, Input, Output, dcc, html
 # built once by src/main.py (provider + analytics).
 from main import build_market_snapshot
 
-
 FONT_FAMILY = "Segoe UI, Inter, -apple-system, sans-serif"
 
 THEMES = {
@@ -78,22 +77,26 @@ def create_base_100_figure(snapshot, is_dark=True):
     bm = snapshot["benchmark"]
 
     fig = go.Figure()
-    fig.add_trace(go.Scatter(
-        x=[row["date"] for row in inst_series],
-        y=[row["value"] for row in inst_series],
-        mode="lines+markers",
-        name=f"{inst['ticker']} ({inst['name']})",
-        line=dict(color=t["instrument_color"], width=3),
-        marker=dict(size=6, color=t["instrument_color"]),
-    ))
-    fig.add_trace(go.Scatter(
-        x=[row["date"] for row in bm_series],
-        y=[row["value"] for row in bm_series],
-        mode="lines+markers",
-        name=f"{bm['ticker']} ({bm['name']})",
-        line=dict(color=t["benchmark_color"], width=2, dash="dash"),
-        marker=dict(size=5, color=t["benchmark_color"]),
-    ))
+    fig.add_trace(
+        go.Scatter(
+            x=[row["date"] for row in inst_series],
+            y=[row["value"] for row in inst_series],
+            mode="lines+markers",
+            name=f"{inst['ticker']} ({inst['name']})",
+            line=dict(color=t["instrument_color"], width=3),
+            marker=dict(size=6, color=t["instrument_color"]),
+        )
+    )
+    fig.add_trace(
+        go.Scatter(
+            x=[row["date"] for row in bm_series],
+            y=[row["value"] for row in bm_series],
+            mode="lines+markers",
+            name=f"{bm['ticker']} ({bm['name']})",
+            line=dict(color=t["benchmark_color"], width=2, dash="dash"),
+            marker=dict(size=5, color=t["benchmark_color"]),
+        )
+    )
     fig.add_hline(
         y=100.0,
         line_width=1,
@@ -137,45 +140,70 @@ def render_header(snapshot, is_dark):
             "gap": "16px",
         },
         children=[
-            html.Div([
-                html.Div(
-                    style={"display": "flex", "alignItems": "center", "gap": "12px", "marginBottom": "8px"},
-                    children=[
-                        html.H1(
-                            "MarketPulse Dashboard",
-                            style={"margin": "0", "color": t["text_primary"], "fontSize": "28px", "fontWeight": "800"},
-                        ),
-                        html.Span(
-                            get_mode_badge(snapshot),
-                            id="mode-badge",
-                            style={
-                                "backgroundColor": t["badge_bg"],
-                                "border": t["badge_border"],
-                                "color": t["badge_color"],
-                                "fontSize": "11px",
-                                "fontWeight": "700",
-                                "padding": "3px 8px",
-                                "borderRadius": "12px",
-                            },
-                        ),
-                    ],
-                ),
-                html.Div(
-                    style={"display": "flex", "gap": "20px", "color": t["text_secondary"], "fontSize": "14px", "flexWrap": "wrap"},
-                    children=[
-                        html.Span(f"Instrument: {inst['ticker']} - {inst['name']}"),
-                        html.Span(f"Benchmark: {bm['ticker']} - {bm['name']}"),
-                    ],
-                ),
-                html.Div(
-                    style={"display": "flex", "gap": "20px", "color": t["text_secondary"], "fontSize": "14px", "flexWrap": "wrap", "marginTop": "4px"},
-                    children=[
-                        html.Span(f"Provider: {snapshot['provider']}"),
-                        html.Span(f"Lookback: {snapshot['lookback']}"),
-                        html.Span(f"Interval: {snapshot['interval']}"),
-                    ],
-                ),
-            ]),
+            html.Div(
+                [
+                    html.Div(
+                        style={
+                            "display": "flex",
+                            "alignItems": "center",
+                            "gap": "12px",
+                            "marginBottom": "8px",
+                        },
+                        children=[
+                            html.H1(
+                                "MarketPulse Dashboard",
+                                style={
+                                    "margin": "0",
+                                    "color": t["text_primary"],
+                                    "fontSize": "28px",
+                                    "fontWeight": "800",
+                                },
+                            ),
+                            html.Span(
+                                get_mode_badge(snapshot),
+                                id="mode-badge",
+                                style={
+                                    "backgroundColor": t["badge_bg"],
+                                    "border": t["badge_border"],
+                                    "color": t["badge_color"],
+                                    "fontSize": "11px",
+                                    "fontWeight": "700",
+                                    "padding": "3px 8px",
+                                    "borderRadius": "12px",
+                                },
+                            ),
+                        ],
+                    ),
+                    html.Div(
+                        style={
+                            "display": "flex",
+                            "gap": "20px",
+                            "color": t["text_secondary"],
+                            "fontSize": "14px",
+                            "flexWrap": "wrap",
+                        },
+                        children=[
+                            html.Span(f"Instrument: {inst['ticker']} - {inst['name']}"),
+                            html.Span(f"Benchmark: {bm['ticker']} - {bm['name']}"),
+                        ],
+                    ),
+                    html.Div(
+                        style={
+                            "display": "flex",
+                            "gap": "20px",
+                            "color": t["text_secondary"],
+                            "fontSize": "14px",
+                            "flexWrap": "wrap",
+                            "marginTop": "4px",
+                        },
+                        children=[
+                            html.Span(f"Provider: {snapshot['provider']}"),
+                            html.Span(f"Lookback: {snapshot['lookback']}"),
+                            html.Span(f"Interval: {snapshot['interval']}"),
+                        ],
+                    ),
+                ]
+            ),
         ],
     )
 
@@ -204,10 +232,17 @@ def render_kpi_card(title, subtitle, value, label, color, t):
             "borderLeft": f"5px solid {color}",
         },
         children=[
-            html.Div(title, style={"fontSize": "12px", "color": t["text_secondary"], "fontWeight": "700"}),
-            html.H3(subtitle, style={"margin": "8px 0 14px 0", "color": t["text_primary"], "fontSize": "18px"}),
+            html.Div(
+                title, style={"fontSize": "12px", "color": t["text_secondary"], "fontWeight": "700"}
+            ),
+            html.H3(
+                subtitle,
+                style={"margin": "8px 0 14px 0", "color": t["text_primary"], "fontSize": "18px"},
+            ),
             html.Div(value, style={"fontSize": "32px", "fontWeight": "800", "color": color}),
-            html.Div(label, style={"fontSize": "12px", "color": t["text_muted"], "marginTop": "4px"}),
+            html.Div(
+                label, style={"fontSize": "12px", "color": t["text_muted"], "marginTop": "4px"}
+            ),
         ],
     )
 
@@ -290,7 +325,11 @@ def create_app():
                     # The button stays outside the re-rendered header so that
                     # its click counter is never reset.
                     html.Div(
-                        style={"display": "flex", "justifyContent": "flex-end", "marginBottom": "12px"},
+                        style={
+                            "display": "flex",
+                            "justifyContent": "flex-end",
+                            "marginBottom": "12px",
+                        },
                         children=html.Button(
                             t["btn_text"],
                             id="theme-toggle-btn",
