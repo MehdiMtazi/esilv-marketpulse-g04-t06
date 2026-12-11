@@ -306,6 +306,14 @@ Canonical instructor repository:
 ```text
 tawounfouet/esilv-marketpulse
 ```
+## CI/CD Pipeline
+
+Every Pull Request targeting `main` automatically triggers two GitHub Actions checks:
+
+- **Lint (`ruff`)**: verifies Python code formatting and static quality rules (`E`, `F`, `I`, `B`, `UP`).
+- **Tests (`pytest`)**: runs the unit test suite (`tests/test_analytics.py`).
+
+Merging into `main` is blocked until both status checks pass and at least one peer review is approved. Upon **Squash and merge**, a release workflow automatically creates a semantic version tag based on the PR title prefix (`feat:` bumps minor, `fix:` bumps patch, while `docs:` or `ci:` do not trigger a tag).
 
 ## 18-hour learning path
 
