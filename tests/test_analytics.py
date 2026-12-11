@@ -36,3 +36,7 @@ def test_calculate_average_close():
 
 def test_calculate_average_close_empty():
     assert calculate_average_close([]) == 0.0
+
+
+def test_broken_intentional():
+    assert calculate_relative_performance(6.0, 2.0) == 999.0
